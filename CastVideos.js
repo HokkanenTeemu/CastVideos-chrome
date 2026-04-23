@@ -493,6 +493,10 @@ CastPlayer.prototype.setupLocalPlayer = function () {
  * Add event listeners for player changes which may occur outside sender app.
  */
 CastPlayer.prototype.setupRemotePlayer = function () {
+  cast.framework.CastContext.getInstance().getCurrentSession()?.addMessageListener('urn:x-cast:foobar', (_, message) => {
+    console.log('Received custom message:', message);
+  })
+
   // Triggers when the media info or the player state changes
   this.remotePlayerController.addEventListener(
     cast.framework.RemotePlayerEventType.MEDIA_INFO_CHANGED,
